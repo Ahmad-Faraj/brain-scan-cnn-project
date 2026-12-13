@@ -1,0 +1,13 @@
+{"independent": {"modality": {"accuracy": 0.993, "macro_f1": 0.9928}, "ct_tumor": {"accuracy": 0.911, "macro_f1": 0.9106}, "mri_tumor": {"accuracy": 0.892, "macro_f1": 0.8838}, "mri_subtype": {"accuracy": 0.856, "macro_f1": 0.8529}},
+ "shared_multitask": {"modality": {"accuracy": 0.996, "macro_f1": 0.9964}, "ct_tumor": {"accuracy": 0.978, "macro_f1": 0.9777}, "mri_tumor": {"accuracy": 0.974, "macro_f1": 0.9727}, "mri_subtype": {"accuracy": 0.904, "macro_f1": 0.9068}},
+ "test_counts": {"modality": 1933, "ct_tumor": 942, "mri_tumor": 991, "mri_subtype": 471},
+ "cm_sep": {"modality": [[932, 10], [4, 987]], "ct_tumor": [[452, 25], [59, 406]], "mri_tumor": [[310, 81], [26, 574]], "mri_subtype": [[97, 28, 10], [5, 175, 23], [0, 2, 131]]},
+ "cm_shared": {"modality": [[935, 7], [0, 991]], "ct_tumor": [[471, 6], [15, 450]], "mri_tumor": [[384, 7], [19, 581]], "mri_subtype": [[126, 7, 2], [22, 172, 9], [0, 5, 128]]},
+ "picks": [["Brain Tumor CT scan Images/Healthy/ct_healthy (1625).jpg", "CT · Healthy", "CT · Healthy"],
+  ["Brain Tumor MRI images/Healthy/mri_healthy (693).jpg", "MRI · Healthy", "MRI · Healthy"],
+  ["Brain Tumor MRI images/Tumor/meningioma (429).jpg", "MRI · Tumor · meningioma", "MRI · Tumor · meningioma"],
+  ["Brain Tumor MRI images/Healthy/mri_healthy (267).jpg", "MRI · Healthy", "MRI · Healthy"],
+  ["Brain Tumor CT scan Images/Tumor/ct_tumor (26).png", "CT · Tumor", "CT · Tumor"],
+  ["Brain Tumor CT scan Images/Tumor/ct_tumor (31).png", "CT · Tumor", "CT · Healthy"],
+  ["Brain Tumor CT scan Images/Healthy/ct_healthy (1654).jpg", "CT · Healthy", "CT · Healthy"],
+  ["Brain Tumor MRI images/Tumor/glioma (352).jpg", "MRI · Tumor · glioma", "MRI · Tumor · glioma"]]}

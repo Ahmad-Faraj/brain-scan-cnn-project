@@ -1,0 +1,23 @@
+<section id="f-train" data-transition="fade">
+<div class="head"><p class="eyebrow"><x-icon name="Activity"></x-icon>Part 3 · Ahmed Faraj</p><h2>The training recipe</h2></div><div class="split" style="grid-template-columns:452px 1fr"><ul class="pts "><li><x-icon name="Settings"></x-icon><span><b>Adam</b> optimizer + <b>cross-entropy</b> loss</span></li><li><x-icon name="ThumbsUp"></x-icon><span><b>class_weight</b> from the train labels</span></li><li><x-icon name="Clock"></x-icon><span><b>Early stopping</b> keeps the best epoch</span></li><li><x-icon name="Users"></x-icon><span>Same recipe for <b>all 3 other</b> task models</span></li></ul><pre class="code"><span class="k">def</span> <span class="f">train_modality_model</span>():
+    x_train, y_train = <span class="call">load_task_data</span>(<span class="s">"modality"</span>, train_ids)
+    x_val, y_val = <span class="call">load_task_data</span>(<span class="s">"modality"</span>, validation_ids)
+    model = <span class="call">build_modality_model</span>()
+    model.<span class="call">compile</span>(
+        <span class="p">optimizer</span>=tf.keras.optimizers.<span class="call">Adam</span>(MODALITY_CONFIG[<span class="s">"learning_rate"</span>]),
+        <span class="p">loss</span>=<span class="s">"sparse_categorical_crossentropy"</span>,
+        <span class="p">metrics</span>=[<span class="s">"accuracy"</span>],
+    )
+    history = model.<span class="call">fit</span>(
+        x_train, y_train,
+        <span class="p">validation_data</span>=(x_val, y_val),
+        <span class="p">epochs</span>=MODALITY_CONFIG[<span class="s">"epochs"</span>],
+        <span class="p">batch_size</span>=MODALITY_CONFIG[<span class="s">"batch_size"</span>],
+        <span class="p">class_weight</span>=<span class="call">balanced_weights</span>(y_train, <span class="b">len</span>(CLASS_NAMES[<span class="s">"modality"</span>])),
+        <span class="p">callbacks</span>=[<span class="call">early_stopping</span>(MODALITY_CONFIG[<span class="s">"patience"</span>])],
+    )
+    model.<span class="call">save</span>(OUTPUT_DIR / <span class="s">"modality_independent.keras"</span>)
+    <span class="k">return</span> model, history</pre></div>
+<p class="foot">Brain scan classification with CNNs · Ahmed Faraj</p><p class="pnum"></p>
+<aside>The CT, MRI tumor and subtype parts use this same function; only the task name and config change.</aside>
+</section>

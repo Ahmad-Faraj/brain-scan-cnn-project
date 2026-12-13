@@ -1,0 +1,25 @@
+<section id="k-setup" data-transition="fade">
+<div class="head"><p class="eyebrow"><x-icon name="Activity"></x-icon>Part 1 · Khaled Ghoneim</p><h2>Setup: one seed, one image size</h2></div><div class="split" style="grid-template-columns:600px 1fr"><ul class="pts "><li><x-icon name="Key"></x-icon><span><b>SEED = 42</b> everywhere → repeatable runs</span></li><li><x-icon name="Settings"></x-icon><span>Every image → <b>128×128×1</b></span></li><li><x-icon name="Cloud"></x-icon><span>Dataset downloaded with <b>kagglehub</b></span></li><li><x-icon name="Book"></x-icon><span><b>CLASS_NAMES</b> defines the four tasks</span></li></ul><pre class="code">SEED = <span class="n">42</span>
+IMAGE_SIZE = <span class="n">128</span>
+INPUT_SHAPE = (IMAGE_SIZE, IMAGE_SIZE, <span class="n">1</span>)
+OUTPUT_DIR = <span class="call">Path</span>(<span class="s">"./results"</span>)
+OUTPUT_DIR.<span class="call">mkdir</span>(<span class="p">parents</span>=<span class="k">True</span>, <span class="p">exist_ok</span>=<span class="k">True</span>)
+random.<span class="call">seed</span>(SEED)
+np.random.<span class="call">seed</span>(SEED)
+tf.keras.utils.<span class="call">set_random_seed</span>(SEED)
+DATA_DIR = <span class="call">Path</span>(kagglehub.<span class="call">dataset_download</span>(
+    <span class="s">"murtozalikhon/brain-tumor-multimodal-image-ct-and-mri"</span>
+)) / <span class="s">"Dataset"</span>
+CLASS_NAMES = {
+    <span class="s">"modality"</span>: [<span class="s">"CT"</span>, <span class="s">"MRI"</span>],
+    <span class="s">"ct_tumor"</span>: [<span class="s">"Healthy"</span>, <span class="s">"Tumor"</span>],
+    <span class="s">"mri_tumor"</span>: [<span class="s">"Healthy"</span>, <span class="s">"Tumor"</span>],
+    <span class="s">"mri_subtype"</span>: [<span class="s">"glioma"</span>, <span class="s">"meningioma"</span>, <span class="s">"pituitary"</span>],
+}
+MODALITY_DIRS = {
+    <span class="s">"CT"</span>: DATA_DIR / <span class="s">"Brain Tumor CT scan Images"</span>,
+    <span class="s">"MRI"</span>: DATA_DIR / <span class="s">"Brain Tumor MRI images"</span>,
+}</pre></div>
+<p class="foot">Brain scan classification with CNNs · Khaled Ghoneim</p><p class="pnum"></p>
+<aside>Fixed seed so every run gives the same split and similar weights. The four tasks are defined once in CLASS_NAMES and every later cell reads from it.</aside>
+</section>

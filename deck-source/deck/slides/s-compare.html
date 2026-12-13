@@ -1,0 +1,8 @@
+<section id="s-compare" data-transition="fade">
+<div class="head"><p class="eyebrow"><x-icon name="Activity"></x-icon>Part 8 · Mostafa El-Bashir</p><h2>Separate CNNs vs. one shared CNN</h2></div><table class="cmp"><tr><th>Task</th><th>Separate acc</th><th>Separate F1</th><th>Shared acc</th><th>Shared F1</th><th>Δ F1</th></tr><tr><td>Modality</td><td>99.3%</td><td class="sep">99.3%</td><td>99.6%</td><td class="shr">99.6%</td><td class="up">+0.4</td></tr><tr><td>CT tumor</td><td>91.1%</td><td class="sep">91.1%</td><td>97.8%</td><td class="shr">97.8%</td><td class="up">+6.7</td></tr><tr><td>MRI tumor</td><td>89.2%</td><td class="sep">88.4%</td><td>97.4%</td><td class="shr">97.3%</td><td class="up">+8.9</td></tr><tr><td>MRI subtype</td><td>85.6%</td><td class="sep">85.3%</td><td>90.4%</td><td class="shr">90.7%</td><td class="up">+5.4</td></tr></table><pre class="code" style="font-size:bigpx"><span class="b">print</span>(<span class="s">f"{'task':12s} | {'separate F1':&gt;11s} | {'shared F1':&gt;9s}"</span>)
+<span class="k">for</span> task <span class="k">in</span> CLASS_NAMES:
+    <span class="b">print</span>(<span class="s">f"{</span>task<span class="s">:12s} | {</span>independent_results[task][<span class="s">'macro_f1'</span>]<span class="s">:11.4f} "</span>
+          <span class="s">f"| {</span>shared_results[task][<span class="s">'macro_f1'</span>]<span class="s">:9.4f}"</span>)</pre>
+<p class="foot">Brain scan classification with CNNs · Mostafa El-Bashir</p><p class="pnum"></p>
+<aside>Same split and same test set for both. The shared model is better on every task.</aside>
+</section>

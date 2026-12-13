@@ -1,0 +1,16 @@
+<section id="o-report" data-transition="fade">
+<div class="head"><p class="eyebrow"><x-icon name="Activity"></x-icon>Part 2 · Omar Ali</p><h2>Scoring on the test set</h2></div><ul class="pts grid" style="grid-template-columns: repeat(4, 1fr)"><li><x-icon name="Search"></x-icon><span><b>Precision</b>: of the predicted X, how many were X</span></li><li><x-icon name="CheckCircle"></x-icon><span><b>Recall</b>: of the real X, how many we found</span></li><li><x-icon name="Chart"></x-icon><span><b>Macro-F1</b>: average F1, every class counts the same</span></li><li><x-icon name="Lock"></x-icon><span>Test set used <b>once</b>, at the end</span></li></ul><pre class="code" style="font-size:28px"><span class="k">def</span> <span class="f">show_report</span>(task, truth, predicted):
+    <span class="s">"""Print the report, draw the confusion matrix and return the scores."""</span>
+    names = CLASS_NAMES[task]
+    classes = np.<span class="call">arange</span>(<span class="b">len</span>(names))
+    <span class="b">print</span>(<span class="call">classification_report</span>(truth, predicted, <span class="p">labels</span>=classes,
+                                <span class="p">target_names</span>=names, <span class="p">zero_division</span>=<span class="n">0</span>, <span class="p">digits</span>=<span class="n">3</span>))
+    matrix = <span class="call">confusion_matrix</span>(truth, predicted, <span class="p">labels</span>=classes)
+    <span class="c"># ... draw the matrix with plt.imshow ...</span>
+    <span class="k">return</span> {
+        <span class="s">"accuracy"</span>: <span class="b">float</span>(np.<span class="call">mean</span>(truth == predicted)),
+        <span class="s">"macro_f1"</span>: <span class="b">float</span>(<span class="call">f1_score</span>(truth, predicted, <span class="p">average</span>=<span class="s">"macro"</span>, <span class="p">zero_division</span>=<span class="n">0</span>)),
+    }</pre>
+<p class="foot">Brain scan classification with CNNs · Omar Ali</p><p class="pnum"></p>
+<aside>Accuracy alone hides mistakes on small classes, so we also report macro-F1. The plotting lines of the matrix are shortened here.</aside>
+</section>

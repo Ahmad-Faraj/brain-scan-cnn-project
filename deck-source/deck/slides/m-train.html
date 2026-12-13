@@ -1,0 +1,22 @@
+<section id="m-train" data-transition="fade">
+<div class="head"><p class="eyebrow"><x-icon name="Activity"></x-icon>Part 7 · Mohamed Adel</p><h2>Training all four heads at once</h2></div><div class="split" style="grid-template-columns:519px 1fr"><ul class="pts "><li><x-icon name="Settings"></x-icon><span><b>One loss per head</b>, as a dictionary</span></li><li><x-icon name="Lock"></x-icon><span><b>sample_weight</b> carries the masks</span></li><li><x-icon name="Check"></x-icon><span>Validation masks as the <b>3rd item</b></span></li><li><x-icon name="Lightning"></x-icon><span><b>lr 5e-4</b> · batch 32</span></li></ul><pre class="code" style="font-size:28px">    model = <span class="call">build_shared_model</span>()
+    model.<span class="call">compile</span>(
+        <span class="p">optimizer</span>=tf.keras.optimizers.<span class="call">Adam</span>(
+            SHARED_CONFIG[<span class="s">"learning_rate"</span>]),
+        <span class="p">loss</span>={task: <span class="s">"sparse_categorical_crossentropy"</span>
+              <span class="k">for</span> task <span class="k">in</span> CLASS_NAMES},
+        <span class="p">loss_weights</span>=loss_weights,
+    )
+    history = model.<span class="call">fit</span>(
+        x_train, y_train,
+        <span class="p">sample_weight</span>=sample_weights,
+        <span class="p">validation_data</span>=(x_val, y_val, mask_val),
+        <span class="p">epochs</span>=SHARED_CONFIG[<span class="s">"epochs"</span>],
+        <span class="p">batch_size</span>=SHARED_CONFIG[<span class="s">"batch_size"</span>],
+        <span class="p">callbacks</span>=[<span class="call">early_stopping</span>(SHARED_CONFIG[<span class="s">"patience"</span>])],
+    )
+    model.<span class="call">save</span>(OUTPUT_DIR / <span class="s">"shared_multitask_cnn.keras"</span>)
+    <span class="k">return</span> model, history</pre></div>
+<p class="foot">Brain scan classification with CNNs · Mohamed Adel</p><p class="pnum"></p>
+<aside>Total loss is the weighted sum of the four head losses. Two long lines are wrapped here to fit the slide.</aside>
+</section>

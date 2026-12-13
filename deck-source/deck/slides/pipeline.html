@@ -1,0 +1,18 @@
+<section id="pipeline" data-transition="fade">
+<div class="head"><p class="eyebrow"><x-icon name="Activity"></x-icon>Part 1 · Khaled Ghoneim</p><h2>Four questions, asked in order</h2></div>
+<div class="flow">
+<div class="box b-in"><h3>Brain scan</h3><p class="small">grayscale 128×128</p></div>
+<div class="box b-mod"><h3>Modality CNN</h3><p class="small">CT or MRI?</p></div>
+<div class="box b-ct"><h3>CT tumor CNN</h3><p class="small">Healthy · Tumor</p></div>
+<div class="box b-mri"><h3>MRI tumor CNN</h3><p class="small">Healthy · Tumor</p></div>
+<div class="box b-sub"><h3>MRI subtype CNN</h3><p class="small">glioma · meningioma · pituitary</p></div>
+<x-connector class="ln" x1="300" y1="290" x2="400" y2="290" head="end"></x-connector>
+<x-connector class="ln" x1="700" y1="290" x2="820" y2="110" route="elbow" head="end"></x-connector>
+<x-connector class="ln" x1="700" y1="290" x2="820" y2="470" route="elbow" head="end"></x-connector>
+<x-connector class="ln" x1="1160" y1="470" x2="1260" y2="470" head="end"></x-connector>
+<p class="tag t-ct">CT</p><p class="tag t-mri">MRI</p><p class="tag t-tum">Tumor</p>
+</div>
+<ul class="pts grid" style="grid-template-columns: repeat(2, 1fr)"><li><x-icon name="Users"></x-icon><span>Built twice: <b>4 separate CNNs</b> vs. <b>1 shared CNN</b> with 4 heads</span></li><li><x-icon name="Chart"></x-icon><span>Both scored on the <b>same test set</b></span></li></ul>
+<p class="foot">Brain scan classification with CNNs · Khaled Ghoneim</p><p class="pnum"></p>
+<aside>The whole project in one picture: first the modality, then a tumor check for that modality, and for MRI tumors the subtype.</aside>
+</section>

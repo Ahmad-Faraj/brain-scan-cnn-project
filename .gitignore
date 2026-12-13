@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.DS_Store
+# Dataset is downloaded by kagglehub inside the notebook; never commit it
+Dataset/
+*.keras

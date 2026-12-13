@@ -1,0 +1,21 @@
+<section id="s-cascade" data-transition="fade">
+<div class="head"><p class="eyebrow"><x-icon name="Activity"></x-icon>Part 8 · Mostafa El-Bashir</p><h2>Prediction cascade</h2></div><div class="split" style="grid-template-columns:452px 1fr"><ul class="pts "><li><x-icon name="Search"></x-icon><span><b>Modality</b> first</span></li><li><x-icon name="Link"></x-icon><span>Then <b>that modality's</b> tumor model</span></li><li><x-icon name="Check"></x-icon><span>Subtype only for an <b>MRI tumor</b></span></li><li><x-icon name="Users"></x-icon><span><b>Same code</b> for both model sets</span></li></ul><pre class="code"><span class="k">def</span> <span class="f">best_class</span>(scores, task):
+    index = <span class="b">int</span>(scores.<span class="call">argmax</span>())
+    <span class="k">return</span> {<span class="s">"label"</span>: CLASS_NAMES[task][index], <span class="s">"score"</span>: <span class="b">float</span>(scores[index])}
+<span class="k">def</span> <span class="f">cascade</span>(predict_task):
+    modality = <span class="call">predict_task</span>(<span class="s">"modality"</span>)
+    tumor_task = <span class="s">"ct_tumor"</span> <span class="k">if</span> modality[<span class="s">"label"</span>] == <span class="s">"CT"</span> <span class="k">else</span> <span class="s">"mri_tumor"</span>
+    result = {<span class="s">"modality"</span>: modality, <span class="s">"tumor"</span>: <span class="call">predict_task</span>(tumor_task)}
+    <span class="k">if</span> modality[<span class="s">"label"</span>] == <span class="s">"MRI"</span> <span class="k">and</span> result[<span class="s">"tumor"</span>][<span class="s">"label"</span>] == <span class="s">"Tumor"</span>:
+        result[<span class="s">"subtype"</span>] = <span class="call">predict_task</span>(<span class="s">"mri_subtype"</span>)
+    <span class="k">return</span> result
+<span class="k">def</span> <span class="f">predict_separate</span>(path):
+    image = <span class="call">read_image</span>(path)[np.newaxis]
+    <span class="k">return</span> <span class="call">cascade</span>(<span class="k">lambda</span> task: <span class="call">best_class</span>(
+        independent_models[task].<span class="call">predict</span>(image, <span class="p">verbose</span>=<span class="n">0</span>)[<span class="n">0</span>], task))
+<span class="k">def</span> <span class="f">predict_shared</span>(path):
+    outputs = shared_model.<span class="call">predict</span>(<span class="call">read_image</span>(path)[np.newaxis], <span class="p">verbose</span>=<span class="n">0</span>)
+    <span class="k">return</span> <span class="call">cascade</span>(<span class="k">lambda</span> task: <span class="call">best_class</span>(outputs[task][<span class="n">0</span>], task))</pre></div>
+<p class="foot">Brain scan classification with CNNs · Mostafa El-Bashir</p><p class="pnum"></p>
+<aside>cascade takes a function that answers one task. For separate models it calls the right model; for the shared model it reads the right head.</aside>
+</section>

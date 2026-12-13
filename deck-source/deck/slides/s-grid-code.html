@@ -1,0 +1,20 @@
+<section id="s-grid-code" data-transition="fade">
+<div class="head"><p class="eyebrow"><x-icon name="Activity"></x-icon>Part 8 · Mostafa El-Bashir</p><h2>How the picture is made</h2></div><ul class="pts grid" style="grid-template-columns: repeat(3, 1fr)"><li><x-icon name="Check"></x-icon><span><b>true_path()</b> builds the real answer</span></li><li><x-icon name="Search"></x-icon><span><b>predicted_path()</b> joins the cascade output</span></li><li><x-icon name="Warning"></x-icon><span>Images with <b>no subtype</b> are skipped</span></li></ul><pre class="code" style="font-size:26px">candidates = [i <span class="k">for</span> i <span class="k">in</span> test_ids <span class="k">if</span> records[i][<span class="s">"split_label"</span>] != <span class="s">"MRI_Tumor_unmatched"</span>]
+picks = np.random.<span class="call">default_rng</span>(SEED).<span class="call">choice</span>(candidates, <span class="p">size</span>=<span class="n">8</span>, <span class="p">replace</span>=<span class="k">False</span>)
+plt.<span class="call">figure</span>(<span class="p">figsize</span>=(<span class="n">16</span>, <span class="n">8</span>))
+<span class="k">for</span> n, i <span class="k">in</span> <span class="b">enumerate</span>(picks):
+    record = records[<span class="b">int</span>(i)]
+    truth = <span class="call">true_path</span>(record)
+    guess = <span class="call">predicted_path</span>(<span class="call">predict_separate</span>(record[<span class="s">"path"</span>]))
+    verdict = <span class="s">"correct"</span> <span class="k">if</span> guess == truth <span class="k">else</span> <span class="s">"wrong"</span>
+    plt.<span class="call">subplot</span>(<span class="n">2</span>, <span class="n">4</span>, n + <span class="n">1</span>)
+    plt.<span class="call">imshow</span>(<span class="call">read_image</span>(record[<span class="s">"path"</span>])[..., <span class="n">0</span>], <span class="p">cmap</span>=<span class="s">"gray"</span>)
+    plt.<span class="call">title</span>(<span class="s">f"True: {</span>truth<span class="s">}\nPred: {</span>guess<span class="s">} ({</span>verdict<span class="s">})"</span>, <span class="p">fontsize</span>=<span class="n">9</span>,
+              <span class="p">color</span>=<span class="s">"green"</span> <span class="k">if</span> verdict == <span class="s">"correct"</span> <span class="k">else</span> <span class="s">"red"</span>)
+    plt.<span class="call">axis</span>(<span class="s">"off"</span>)
+plt.<span class="call">suptitle</span>(<span class="s">"Prediction cascade on random test images (separate models)"</span>)
+plt.<span class="call">tight_layout</span>()
+plt.<span class="call">show</span>()</pre>
+<p class="foot">Brain scan classification with CNNs · Mostafa El-Bashir</p><p class="pnum"></p>
+<aside>Images with no known subtype are skipped so a correct answer is never marked wrong.</aside>
+</section>

@@ -1,0 +1,18 @@
+<section id="f-model" data-transition="fade">
+<div class="head"><p class="eyebrow"><x-icon name="Activity"></x-icon>Part 3 · Ahmed Faraj</p><h2>Modality model: CT or MRI</h2></div><ul class="pts grid" style="grid-template-columns: repeat(2, 1fr)"><li><x-icon name="Settings"></x-icon><span>3 blocks: <b>32 → 64 → 128</b> filters</span></li><li><x-icon name="Lightning"></x-icon><span><b>10 epochs</b> · batch 64 · lr 1e-3</span></li></ul><div class="split mdl"><pre class="code"><span class="k">def</span> <span class="f">build_modality_model</span>():
+    <span class="k">return</span> models.<span class="call">Sequential</span>([
+        layers.<span class="call">Input</span>(INPUT_SHAPE),
+        layers.<span class="call">Conv2D</span>(<span class="n">32</span>, <span class="n">3</span>, <span class="p">padding</span>=<span class="s">"same"</span>, <span class="p">activation</span>=<span class="s">"relu"</span>),
+        layers.<span class="call">MaxPool2D</span>(),
+        layers.<span class="call">Conv2D</span>(<span class="n">64</span>, <span class="n">3</span>, <span class="p">padding</span>=<span class="s">"same"</span>, <span class="p">activation</span>=<span class="s">"relu"</span>),
+        layers.<span class="call">MaxPool2D</span>(),
+        layers.<span class="call">Conv2D</span>(<span class="n">128</span>, <span class="n">3</span>, <span class="p">padding</span>=<span class="s">"same"</span>, <span class="p">activation</span>=<span class="s">"relu"</span>),
+        layers.<span class="call">MaxPool2D</span>(),
+        layers.<span class="call">GlobalAveragePooling2D</span>(),
+        layers.<span class="call">Dense</span>(<span class="n">96</span>, <span class="p">activation</span>=<span class="s">"relu"</span>),
+        layers.<span class="call">Dropout</span>(MODALITY_CONFIG[<span class="s">"dropout"</span>]),
+        layers.<span class="call">Dense</span>(<span class="n">2</span>, <span class="p">activation</span>=<span class="s">"softmax"</span>),
+    ], <span class="p">name</span>=<span class="s">"modality_cnn"</span>)</pre><div class="col"><table class="summ"><tr><th>Layer (type)</th><th>Output shape</th><th>Param #</th></tr><tr><td>Conv2D</td><td>128×128×32</td><td>320</td></tr><tr><td>MaxPooling2D</td><td>64×64×32</td><td>0</td></tr><tr><td>Conv2D</td><td>64×64×64</td><td>18,496</td></tr><tr><td>MaxPooling2D</td><td>32×32×64</td><td>0</td></tr><tr><td>Conv2D</td><td>32×32×128</td><td>73,856</td></tr><tr><td>MaxPooling2D</td><td>16×16×128</td><td>0</td></tr><tr><td>GlobalAveragePooling2D</td><td>128</td><td>0</td></tr><tr><td>Dense</td><td>96</td><td>12,384</td></tr><tr><td>Dense</td><td>2</td><td>194</td></tr></table><p class="tnote">Total params: <b>105,250</b> · Dropout / Activation rows hidden</p></div></div>
+<p class="foot">Brain scan classification with CNNs · Ahmed Faraj</p><p class="pnum"></p>
+<aside>Each block is a 3x3 convolution then max-pooling, so the image shrinks while the number of filters grows. The table is the Keras model.summary of this model.</aside>
+</section>

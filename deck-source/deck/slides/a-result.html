@@ -1,0 +1,8 @@
+<section id="a-result" data-transition="fade">
+<div class="head"><p class="eyebrow"><x-icon name="Activity"></x-icon>Part 4 · Ahmed Abdallah</p><h2>CT tumor: test results</h2></div><div class="res"><img class="cm" src="/_blob/301fb114aff7f042f6c48863865057f5" alt="Confusion matrix of the ct_tumor model on the test set"><div class="col"><div class="kpis"><div class="kpi"><p class="kv">91.1%</p><p class="kl">test accuracy</p></div><div class="kpi"><p class="kv">91.1%</p><p class="kl">macro-F1</p></div><div class="kpi"><p class="kv">942</p><p class="kl">test images</p></div></div><table class="rep"><tr><th>class</th><th>precision</th><th>recall</th><th>f1</th><th>support</th></tr><tr><td>Healthy</td><td>0.89</td><td>0.95</td><td>0.92</td><td>477</td></tr><tr><td>Tumor</td><td>0.94</td><td>0.87</td><td>0.91</td><td>465</td></tr></table><pre class="code"><span class="k">def</span> <span class="f">evaluate_ct_model</span>(model):
+    x_test, y_test = <span class="call">load_task_data</span>(<span class="s">"ct_tumor"</span>, test_ids)
+    predicted = model.<span class="call">predict</span>(x_test, <span class="p">verbose</span>=<span class="n">0</span>).<span class="call">argmax</span>(<span class="p">axis</span>=<span class="n">1</span>)
+    <span class="k">return</span> <span class="call">show_report</span>(<span class="s">"ct_tumor"</span>, y_test, predicted)</pre><ul class="pts "><li><x-icon name="Warning"></x-icon><span><b>59 tumors</b> called healthy: the costly error</span></li></ul></div></div>
+<p class="foot">Brain scan classification with CNNs · Ahmed Abdallah</p><p class="pnum"></p>
+<aside>In a medical setting a missed tumor (false negative) is worse than a false alarm. Recall of the Tumor class is 0.87.</aside>
+</section>

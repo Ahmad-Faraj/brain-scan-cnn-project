@@ -1,0 +1,22 @@
+<section id="m-masks" data-transition="fade">
+<div class="head"><p class="eyebrow"><x-icon name="Activity"></x-icon>Part 7 · Mohamed Adel</p><h2>Masks become sample weights</h2></div><ul class="pts grid" style="grid-template-columns: repeat(3, 1fr)"><li><x-icon name="Lock"></x-icon><span>Mask 0 → <b>weight 0</b> → no learning</span></li><li><x-icon name="ThumbsUp"></x-icon><span><b>Balanced</b> class weights per head</span></li><li><x-icon name="Chart"></x-icon><span>Small heads get a larger <b>loss weight</b></span></li></ul><pre class="code"><span class="k">def</span> <span class="f">load_shared_data</span>(partition):
+    x = np.<span class="call">stack</span>([<span class="call">read_image</span>(records[i][<span class="s">"path"</span>]) <span class="k">for</span> i <span class="k">in</span> partition]).<span class="call">astype</span>(np.float32)
+    y = {task: np.<span class="call">asarray</span>([records[i][<span class="s">"labels"</span>][task] <span class="k">for</span> i <span class="k">in</span> partition], <span class="p">dtype</span>=np.int64)
+         <span class="k">for</span> task <span class="k">in</span> CLASS_NAMES}
+    masks = {task: np.<span class="call">asarray</span>([records[i][<span class="s">"masks"</span>][task] <span class="k">for</span> i <span class="k">in</span> partition], <span class="p">dtype</span>=np.float32)
+             <span class="k">for</span> task <span class="k">in</span> CLASS_NAMES}
+    <span class="k">return</span> x, y, masks
+<span class="k">def</span> <span class="f">train_shared_model</span>():
+    x_train, y_train, mask_train = <span class="call">load_shared_data</span>(train_ids)
+    x_val, y_val, mask_val = <span class="call">load_shared_data</span>(validation_ids)
+    sample_weights, loss_weights = {}, {}
+    <span class="k">for</span> task, names <span class="k">in</span> CLASS_NAMES.<span class="call">items</span>():
+        active = mask_train[task] &gt; <span class="n">0</span>
+        per_class = <span class="call">balanced_weights</span>(y_train[task][active], <span class="b">len</span>(names))
+        sample_weights[task] = np.<span class="call">asarray</span>(
+            [per_class[label] <span class="k">if</span> use <span class="k">else</span> <span class="n">0.0</span> <span class="k">for</span> label, use <span class="k">in</span> <span class="b">zip</span>(y_train[task], active)],
+            <span class="p">dtype</span>=np.float32)
+        loss_weights[task] = <span class="b">len</span>(active) / <span class="b">int</span>(active.<span class="call">sum</span>())</pre>
+<p class="foot">Brain scan classification with CNNs · Mohamed Adel</p><p class="pnum"></p>
+<aside>A CT image passes through all four heads, but its weight on the MRI heads is zero, so it teaches them nothing. Loss weight = total images / images that apply.</aside>
+</section>

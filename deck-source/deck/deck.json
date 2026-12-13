@@ -1,0 +1,112 @@
+{
+ "v": 5,
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2026-12-13T20:13:30Z"
+ },
+ "lists": "css",
+ "format": {
+  "v": 1,
+  "shared": [
+   "project/deck.css"
+  ]
+ },
+ "title": "Brain scan classification with CNNs — Group 11",
+ "order": [
+  "cover",
+  "team",
+  "pipeline",
+  "k-data",
+  "k-counts",
+  "k-setup",
+  "k-records-1",
+  "k-records-2",
+  "o-pre",
+  "o-split",
+  "o-helpers",
+  "o-curves",
+  "o-report",
+  "f-conv",
+  "f-model",
+  "f-train",
+  "f-run",
+  "f-curves",
+  "f-result",
+  "a-model",
+  "a-curves",
+  "a-result",
+  "e-model",
+  "e-curves",
+  "e-result",
+  "b-model",
+  "b-fix",
+  "b-curves",
+  "b-result",
+  "m-model",
+  "m-masks",
+  "m-train",
+  "m-curves",
+  "s-compare",
+  "s-cm",
+  "s-bar",
+  "s-cascade",
+  "s-grid",
+  "s-grid-code",
+  "s-limits",
+  "s-end"
+ ],
+ "cover": "cover",
+ "sections": {
+  "s0": {
+   "description": "Project, team and the four-task cascade.",
+   "start": "cover"
+  },
+  "s1": {
+   "description": "Part 1 · Khaled: data, setup and labels.",
+   "start": "k-data"
+  },
+  "s2": {
+   "description": "Part 2 · Omar: preprocessing, split and evaluation.",
+   "start": "o-pre"
+  },
+  "s3": {
+   "description": "Part 3 · Ahmed Faraj: convolution, modality model, training run.",
+   "start": "f-conv"
+  },
+  "s4": {
+   "description": "Part 4 · Ahmed Abdallah: CT tumor model.",
+   "start": "a-model"
+  },
+  "s5": {
+   "description": "Part 5 · Ahmed Essam: MRI tumor model.",
+   "start": "e-model"
+  },
+  "s6": {
+   "description": "Part 6 · Bassem: MRI subtype model and GroupNorm fix.",
+   "start": "b-model"
+  },
+  "s7": {
+   "description": "Part 7 · Mohamed Adel: shared multi-task model.",
+   "start": "m-model"
+  },
+  "s8": {
+   "description": "Part 8 · Mostafa: comparison, cascade, limits, conclusion.",
+   "start": "s-compare"
+  }
+ },
+ "faces": {
+  "inter": {
+   "family": "Inter",
+   "href": "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+  },
+  "jetbrains-mono": {
+   "family": "JetBrains Mono",
+   "href": "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&display=swap"
+  },
+  "noto-sans-arabic": {
+   "family": "Noto Sans Arabic",
+   "href": "https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@400;600&display=swap"
+  }
+ },
+ "designSystems": []
+}

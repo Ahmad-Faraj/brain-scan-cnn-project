@@ -1,0 +1,19 @@
+<section id="k-records-1" data-transition="fade">
+<div class="head"><p class="eyebrow"><x-icon name="Activity"></x-icon>Part 1 · Khaled Ghoneim</p><h2>One record per image: labels + masks</h2></div><ul class="pts grid" style="grid-template-columns: repeat(3, 1fr)"><li><x-icon name="Database"></x-icon><span>Folder name → <b>Healthy / Tumor</b></span></li><li><x-icon name="Check"></x-icon><span><b>mask = 1</b> → this label applies</span></li><li><x-icon name="Lock"></x-icon><span>CT images <b>never train</b> MRI heads</span></li></ul><pre class="code" style="font-size:28px"><span class="k">def</span> <span class="f">collect_records</span>():
+    <span class="s">"""One record per image. A mask of 1 means the label applies to that image."""</span>
+    records, unmatched = [], <span class="n">0</span>
+    <span class="k">for</span> modality_id, (modality, root) <span class="k">in</span> <span class="b">enumerate</span>(MODALITY_DIRS.<span class="call">items</span>()):
+        <span class="k">for</span> path <span class="k">in</span> <span class="call">image_files</span>(root):
+            folder = path.<span class="call">relative_to</span>(root).parts[<span class="n">0</span>]
+            tumor_id = CLASS_NAMES[<span class="s">"ct_tumor"</span>].<span class="call">index</span>(folder)
+            labels = {<span class="s">"modality"</span>: modality_id, <span class="s">"ct_tumor"</span>: <span class="n">0</span>,
+                      <span class="s">"mri_tumor"</span>: <span class="n">0</span>, <span class="s">"mri_subtype"</span>: <span class="n">0</span>}
+            masks = {<span class="s">"modality"</span>: <span class="n">1.0</span>, <span class="s">"ct_tumor"</span>: <span class="n">0.0</span>,
+                     <span class="s">"mri_tumor"</span>: <span class="n">0.0</span>, <span class="s">"mri_subtype"</span>: <span class="n">0.0</span>}
+            tumor_task = <span class="s">"ct_tumor"</span> <span class="k">if</span> modality == <span class="s">"CT"</span> <span class="k">else</span> <span class="s">"mri_tumor"</span>
+            labels[tumor_task] = tumor_id
+            masks[tumor_task] = <span class="n">1.0</span>
+            split_label = <span class="s">f"{</span>modality<span class="s">}_{</span>folder<span class="s">}"</span></pre>
+<p class="foot">Brain scan classification with CNNs · Khaled Ghoneim</p><p class="pnum"></p>
+<aside>Every image gets all four labels, but a mask says which ones are real. Modality always applies; only one of the two tumor tasks applies.</aside>
+</section>

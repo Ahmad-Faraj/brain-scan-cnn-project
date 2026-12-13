@@ -1,0 +1,14 @@
+<section id="o-split" data-transition="fade">
+<div class="head"><p class="eyebrow"><x-icon name="Activity"></x-icon>Part 2 · Omar Ali</p><h2>One split for all five models</h2></div><div class="bar"><div class="seg s-tr" style="width:63.8%"><p class="seg-t">Train 6,140</p></div><div class="seg s-va" style="width:16.1%"><p class="seg-t">Val 1,545</p></div><div class="seg s-te" style="width:20.1%"><p class="seg-t">Test 1,933</p></div></div><ul class="pts grid" style="grid-template-columns: repeat(3, 1fr)"><li><x-icon name="Chart"></x-icon><span><b>64%</b> train · <b>16%</b> val · <b>20%</b> test</span></li><li><x-icon name="Check"></x-icon><span><b>Stratified</b>: every class in every part</span></li><li><x-icon name="Lock"></x-icon><span>Same file hash → <b>same side</b> (no leaks)</span></li></ul><pre class="code" style="font-size:28px"><span class="k">def</span> <span class="f">make_split</span>():
+    labels = np.<span class="call">asarray</span>([r[<span class="s">"split_label"</span>] <span class="k">for</span> r <span class="k">in</span> records])
+    groups = np.<span class="call">asarray</span>([hashlib.<span class="call">sha256</span>(r[<span class="s">"path"</span>].<span class="call">read_bytes</span>()).<span class="call">hexdigest</span>()
+                         <span class="k">for</span> r <span class="k">in</span> records])
+    indices = np.<span class="call">arange</span>(<span class="b">len</span>(records))
+    train_val, test = <span class="b">next</span>(<span class="call">StratifiedGroupKFold</span>(<span class="n">5</span>, <span class="p">shuffle</span>=<span class="k">True</span>, <span class="p">random_state</span>=SEED)
+                           .<span class="call">split</span>(indices, labels, groups))
+    train, val = <span class="b">next</span>(<span class="call">StratifiedGroupKFold</span>(<span class="n">5</span>, <span class="p">shuffle</span>=<span class="k">True</span>, <span class="p">random_state</span>=SEED + <span class="n">1</span>)
+                      .<span class="call">split</span>(train_val, labels[train_val], groups[train_val]))
+    <span class="k">return</span> train_val[train], train_val[val], test</pre>
+<p class="foot">Brain scan classification with CNNs · Omar Ali</p><p class="pnum"></p>
+<aside>Two StratifiedGroupKFold cuts: first 20% test, then 20% of the rest for validation. Groups are file hashes, so an exact duplicate image can never be in train and test at the same time.</aside>
+</section>

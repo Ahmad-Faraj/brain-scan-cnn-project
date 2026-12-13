@@ -1,0 +1,8 @@
+<section id="f-result" data-transition="fade">
+<div class="head"><p class="eyebrow"><x-icon name="Activity"></x-icon>Part 3 · Ahmed Faraj</p><h2>Modality: test results</h2></div><div class="res"><img class="cm" src="/_blob/4983477d47613bbceb86add2cef4e735" alt="Confusion matrix of the modality model on the test set"><div class="col"><div class="kpis"><div class="kpi"><p class="kv">99.3%</p><p class="kl">test accuracy</p></div><div class="kpi"><p class="kv">99.3%</p><p class="kl">macro-F1</p></div><div class="kpi"><p class="kv">1,933</p><p class="kl">test images</p></div></div><table class="rep"><tr><th>class</th><th>precision</th><th>recall</th><th>f1</th><th>support</th></tr><tr><td>CT</td><td>1.00</td><td>0.99</td><td>0.99</td><td>942</td></tr><tr><td>MRI</td><td>0.99</td><td>1.00</td><td>0.99</td><td>991</td></tr></table><pre class="code"><span class="k">def</span> <span class="f">evaluate_modality_model</span>(model):
+    x_test, y_test = <span class="call">load_task_data</span>(<span class="s">"modality"</span>, test_ids)
+    predicted = model.<span class="call">predict</span>(x_test, <span class="p">verbose</span>=<span class="n">0</span>).<span class="call">argmax</span>(<span class="p">axis</span>=<span class="n">1</span>)
+    <span class="k">return</span> <span class="call">show_report</span>(<span class="s">"modality"</span>, y_test, predicted)</pre><ul class="pts "><li><x-icon name="Check"></x-icon><span>Only <b>14 of 1,933</b> images wrong</span></li></ul></div></div>
+<p class="foot">Brain scan classification with CNNs · Ahmed Faraj</p><p class="pnum"></p>
+<aside>Rows are the true class, columns the prediction. The diagonal is correct.</aside>
+</section>

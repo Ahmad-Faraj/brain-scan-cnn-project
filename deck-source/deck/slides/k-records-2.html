@@ -1,0 +1,17 @@
+<section id="k-records-2" data-transition="fade">
+<div class="head"><p class="eyebrow"><x-icon name="Activity"></x-icon>Part 1 · Khaled Ghoneim</p><h2>Subtype comes from the file name</h2></div><ul class="pts grid" style="grid-template-columns: repeat(3, 1fr)"><li><x-icon name="Search"></x-icon><span>File name starts with <b>glioma / meningioma / pituitary</b></span></li><li><x-icon name="Warning"></x-icon><span>No prefix → <b>unmatched</b>, mask stays 0</span></li><li><x-icon name="Link"></x-icon><span><b>split_label</b> is reused by the split</span></li></ul><pre class="code" style="font-size:28px">            <span class="k">if</span> modality == <span class="s">"MRI"</span> <span class="k">and</span> folder == <span class="s">"Tumor"</span>:
+                subtype = <span class="b">next</span>((n <span class="k">for</span> n <span class="k">in</span> CLASS_NAMES[<span class="s">"mri_subtype"</span>]
+                                <span class="k">if</span> path.stem.<span class="call">lower</span>().<span class="call">startswith</span>(n)), <span class="k">None</span>)
+                <span class="k">if</span> subtype <span class="k">is</span> <span class="k">None</span>:
+                    unmatched += <span class="n">1</span>
+                    split_label = <span class="s">"MRI_Tumor_unmatched"</span>
+                <span class="k">else</span>:
+                    labels[<span class="s">"mri_subtype"</span>] = CLASS_NAMES[<span class="s">"mri_subtype"</span>].<span class="call">index</span>(subtype)
+                    masks[<span class="s">"mri_subtype"</span>] = <span class="n">1.0</span>
+                    split_label = <span class="s">f"MRI_Tumor_{</span>subtype<span class="s">}"</span>
+            records.<span class="call">append</span>({<span class="s">"path"</span>: path, <span class="s">"labels"</span>: labels,
+                            <span class="s">"masks"</span>: masks, <span class="s">"split_label"</span>: split_label})
+    <span class="k">return</span> records, unmatched</pre>
+<p class="foot">Brain scan classification with CNNs · Khaled Ghoneim</p><p class="pnum"></p>
+<aside>The dataset has no subtype folders, so the subtype is read from the file name. 587 MRI tumor images have no known prefix and are left out of the subtype task only.</aside>
+</section>

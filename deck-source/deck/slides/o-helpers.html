@@ -1,0 +1,21 @@
+<section id="o-helpers" data-transition="fade">
+<div class="head"><p class="eyebrow"><x-icon name="Activity"></x-icon>Part 2 · Omar Ali</p><h2>Shared helpers</h2></div><ul class="pts grid" style="grid-template-columns: repeat(4, 1fr)"><li><x-icon name="Settings"></x-icon><span><b>read_image</b>: grayscale, 128×128, 0 to 1</span></li><li><x-icon name="Check"></x-icon><span><b>load_task_data</b>: only images whose mask is 1</span></li><li><x-icon name="ThumbsUp"></x-icon><span><b>balanced_weights</b>: rare classes count more</span></li><li><x-icon name="Clock"></x-icon><span><b>early_stopping</b>: watch val_loss, keep the best</span></li></ul><pre class="code"><span class="k">def</span> <span class="f">read_image</span>(path):
+    image = tf.keras.utils.<span class="call">load_img</span>(path, <span class="p">color_mode</span>=<span class="s">"grayscale"</span>,
+                                    <span class="p">target_size</span>=(IMAGE_SIZE, IMAGE_SIZE))
+    <span class="k">return</span> tf.keras.utils.<span class="call">img_to_array</span>(image) / <span class="n">255.0</span>
+<span class="k">def</span> <span class="f">load_task_data</span>(task, partition):
+    <span class="s">"""Images and labels of one partition, only where the task applies."""</span>
+    ids = [i <span class="k">for</span> i <span class="k">in</span> partition <span class="k">if</span> records[i][<span class="s">"masks"</span>][task]]
+    x = np.<span class="call">stack</span>([<span class="call">read_image</span>(records[i][<span class="s">"path"</span>]) <span class="k">for</span> i <span class="k">in</span> ids]).<span class="call">astype</span>(np.float32)
+    y = np.<span class="call">asarray</span>([records[i][<span class="s">"labels"</span>][task] <span class="k">for</span> i <span class="k">in</span> ids], <span class="p">dtype</span>=np.int64)
+    <span class="k">return</span> x, y
+<span class="k">def</span> <span class="f">balanced_weights</span>(labels, number_of_classes):
+    classes = np.<span class="call">arange</span>(number_of_classes)
+    weights = <span class="call">compute_class_weight</span>(<span class="s">"balanced"</span>, <span class="p">classes</span>=classes, <span class="p">y</span>=labels)
+    <span class="k">return</span> <span class="b">dict</span>(<span class="b">zip</span>(classes.<span class="call">tolist</span>(), weights.<span class="call">tolist</span>()))
+<span class="k">def</span> <span class="f">early_stopping</span>(patience):
+    <span class="k">return</span> tf.keras.callbacks.<span class="call">EarlyStopping</span>(
+        <span class="p">monitor</span>=<span class="s">"val_loss"</span>, <span class="p">patience</span>=patience, <span class="p">restore_best_weights</span>=<span class="k">True</span>)</pre>
+<p class="foot">Brain scan classification with CNNs · Omar Ali</p><p class="pnum"></p>
+<aside>These helpers are shared by every model part. restore_best_weights keeps the epoch with the lowest validation loss, not the last one.</aside>
+</section>

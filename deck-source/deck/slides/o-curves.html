@@ -1,0 +1,12 @@
+<section id="o-curves" data-transition="fade">
+<div class="head"><p class="eyebrow"><x-icon name="Activity"></x-icon>Part 2 · Omar Ali</p><h2>Reading training: loss curves</h2></div><div class="split" style="grid-template-columns:auto 1fr"><pre class="code"><span class="k">def</span> <span class="f">plot_curves</span>(history, title):
+    plt.<span class="call">figure</span>(<span class="p">figsize</span>=(<span class="n">5</span>, <span class="n">3</span>))
+    plt.<span class="call">plot</span>(history.history[<span class="s">"loss"</span>], <span class="p">label</span>=<span class="s">"train"</span>)
+    plt.<span class="call">plot</span>(history.history[<span class="s">"val_loss"</span>], <span class="p">label</span>=<span class="s">"validation"</span>)
+    plt.<span class="call">title</span>(<span class="s">f"{</span>title<span class="s">} loss"</span>)
+    plt.<span class="call">xlabel</span>(<span class="s">"Epoch"</span>)
+    plt.<span class="call">legend</span>()
+    plt.<span class="call">show</span>()</pre><ul class="pts "><li><x-icon name="Chart"></x-icon><span><b>Train loss</b> falls as the model learns</span></li><li><x-icon name="Search"></x-icon><span><b>Validation loss</b>: images it never trained on</span></li><li><x-icon name="Warning"></x-icon><span>Val rises while train falls → <b>overfitting</b></span></li></ul></div><div class="figwrap"><img class="fig" src="/_blob/25725a4cda83e697c6734c6137967937" alt="Example: MRI tumor model loss and accuracy curves, validation loss rising after epoch 15" style="width:1020px"></div>
+<p class="foot">Brain scan classification with CNNs · Omar Ali</p><p class="pnum"></p>
+<aside>We plot both curves after every training run. The example below is the MRI tumor model: validation loss starts rising after epoch 15. Each model part shows its own curves.</aside>
+</section>

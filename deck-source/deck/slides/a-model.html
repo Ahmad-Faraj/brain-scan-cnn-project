@@ -1,0 +1,17 @@
+<section id="a-model" data-transition="fade">
+<div class="head"><p class="eyebrow"><x-icon name="Activity"></x-icon>Part 4 · Ahmed Abdallah</p><h2>CT tumor model: healthy or tumor</h2></div><ul class="pts grid" style="grid-template-columns: repeat(2, 1fr)"><li><x-icon name="Settings"></x-icon><span>Smallest net: <b>16 → 32 → 64</b>, no padding</span></li><li><x-icon name="Lightning"></x-icon><span><b>25 epochs</b> · batch 32 · lr 1e-3</span></li></ul><div class="split mdl"><pre class="code"><span class="k">def</span> <span class="f">build_ct_model</span>():
+    <span class="k">return</span> models.<span class="call">Sequential</span>([
+        layers.<span class="call">Input</span>(INPUT_SHAPE),
+        layers.<span class="call">Conv2D</span>(<span class="n">16</span>, <span class="n">3</span>, <span class="p">activation</span>=<span class="s">"relu"</span>),
+        layers.<span class="call">MaxPool2D</span>(),
+        layers.<span class="call">Conv2D</span>(<span class="n">32</span>, <span class="n">3</span>, <span class="p">activation</span>=<span class="s">"relu"</span>),
+        layers.<span class="call">MaxPool2D</span>(),
+        layers.<span class="call">Conv2D</span>(<span class="n">64</span>, <span class="n">3</span>, <span class="p">activation</span>=<span class="s">"relu"</span>),
+        layers.<span class="call">GlobalAveragePooling2D</span>(),
+        layers.<span class="call">Dense</span>(<span class="n">32</span>, <span class="p">activation</span>=<span class="s">"relu"</span>),
+        layers.<span class="call">Dropout</span>(CT_CONFIG[<span class="s">"dropout"</span>]),
+        layers.<span class="call">Dense</span>(<span class="n">2</span>, <span class="p">activation</span>=<span class="s">"softmax"</span>),
+    ], <span class="p">name</span>=<span class="s">"ct_tumor_cnn"</span>)</pre><div class="col"><table class="summ"><tr><th>Layer (type)</th><th>Output shape</th><th>Param #</th></tr><tr><td>Conv2D</td><td>126×126×16</td><td>160</td></tr><tr><td>MaxPooling2D</td><td>63×63×16</td><td>0</td></tr><tr><td>Conv2D</td><td>61×61×32</td><td>4,640</td></tr><tr><td>MaxPooling2D</td><td>30×30×32</td><td>0</td></tr><tr><td>Conv2D</td><td>28×28×64</td><td>18,496</td></tr><tr><td>GlobalAveragePooling2D</td><td>64</td><td>0</td></tr><tr><td>Dense</td><td>32</td><td>2,080</td></tr><tr><td>Dense</td><td>2</td><td>66</td></tr></table><p class="tnote">Total params: <b>25,442</b> · Dropout / Activation rows hidden</p></div></div>
+<p class="foot">Brain scan classification with CNNs · Ahmed Abdallah</p><p class="pnum"></p>
+<aside>A lighter model for CT, about 25k parameters. Without padding each convolution trims 2 pixels: 126, then 61, then 28.</aside>
+</section>

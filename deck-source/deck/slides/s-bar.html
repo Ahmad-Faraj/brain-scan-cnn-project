@@ -1,0 +1,23 @@
+<section id="s-bar" data-transition="fade">
+<div class="head"><p class="eyebrow"><x-icon name="Activity"></x-icon>Part 8 · Mostafa El-Bashir</p><h2>The shared model wins every task</h2></div><div class="split mid" style="grid-template-columns:720px 1fr"><img class="fig" src="/_blob/10ad6fe8241a867e9e54b1dea12b86e4" alt="Bar chart of test macro-F1 per task: separate 0.99, 0.91, 0.88, 0.85; shared 1.00, 0.98, 0.97, 0.91" style="width:720px"><pre class="code">tasks = <span class="b">list</span>(CLASS_NAMES)
+sep = [independent_results[t][<span class="s">"macro_f1"</span>] <span class="k">for</span> t <span class="k">in</span> tasks]
+shr = [shared_results[t][<span class="s">"macro_f1"</span>] <span class="k">for</span> t <span class="k">in</span> tasks]
+x = np.<span class="call">arange</span>(<span class="b">len</span>(tasks))
+plt.<span class="call">figure</span>(<span class="p">figsize</span>=(<span class="n">7</span>, <span class="n">3.5</span>))
+plt.<span class="call">bar</span>(x - <span class="n">0.2</span>, sep, <span class="n">0.4</span>, <span class="p">label</span>=<span class="s">"separate"</span>)
+plt.<span class="call">bar</span>(x + <span class="n">0.2</span>, shr, <span class="n">0.4</span>, <span class="p">label</span>=<span class="s">"shared"</span>)
+<span class="k">for</span> i <span class="k">in</span> x:
+    plt.<span class="call">text</span>(i - <span class="n">0.2</span>, sep[i] + <span class="n">0.01</span>, <span class="s">f"{</span>sep[i]<span class="s">:.2f}"</span>,
+             <span class="p">ha</span>=<span class="s">"center"</span>)
+    plt.<span class="call">text</span>(i + <span class="n">0.2</span>, shr[i] + <span class="n">0.01</span>, <span class="s">f"{</span>shr[i]<span class="s">:.2f}"</span>,
+             <span class="p">ha</span>=<span class="s">"center"</span>)
+plt.<span class="call">xticks</span>(x, tasks)
+plt.<span class="call">ylim</span>(<span class="n">0</span>, <span class="n">1.1</span>)
+plt.<span class="call">ylabel</span>(<span class="s">"Macro-F1 (test)"</span>)
+plt.<span class="call">title</span>(<span class="s">"Separate models vs. shared model"</span>)
+plt.<span class="call">legend</span>()
+plt.<span class="call">tight_layout</span>()
+plt.<span class="call">show</span>()</pre></div>
+<p class="foot">Brain scan classification with CNNs · Mostafa El-Bashir</p><p class="pnum"></p>
+<aside>Biggest gains on the harder tasks: MRI tumor from 0.88 to 0.97 and CT tumor from 0.91 to 0.98. One trunk trained on all 6,140 images learns better features than four small models that each see part of the data.</aside>
+</section>
